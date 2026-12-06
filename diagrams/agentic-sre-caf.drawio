@@ -1,0 +1,89 @@
+<mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0" background="#080d17" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="title" value="&lt;b&gt;Agentic AI SRE Triage &amp;amp; Modular Azure CAF&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· MCP Read-Only Server · LangGraph · Human-Gated GitOps PRs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="940" height="32" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="t_lane" value="STEP 01 · TELEMETRY" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="195" height="295" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_prom" value="&lt;b&gt;Prometheus Alerts&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;Pod / Readiness Anomaly&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="t_lane">
+      <mxGeometry x="15" y="44" width="165" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_mon" value="&lt;b&gt;Azure Monitor Drift&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;NSG / Resource Config&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="t_lane">
+      <mxGeometry x="15" y="124" width="165" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_hook" value="&lt;b&gt;Normalized Webhook&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;0 Write Credentials&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="t_lane">
+      <mxGeometry x="15" y="214" width="165" height="56" as="geometry"/>
+    </mxCell>
+    <mxCell id="et1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;exitX=0.25;exitY=1;entryX=0.25;entryY=0;" edge="1" source="t_prom" target="t_hook" parent="t_lane">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="12" y="102"/>
+          <mxPoint x="12" y="214"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="et2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;" edge="1" source="t_mon" target="t_hook" parent="t_lane">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="ai_lane" value="STEP 02–03 · MCP TOOL BUS &amp; LANGGRAPH REASONING" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#6366f1;strokeWidth=1.5;fontColor=#a5b4fc;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="260" y="58" width="420" height="295" as="geometry"/>
+    </mxCell>
+    <mxCell id="ai_mcp" value="&lt;b&gt;MCP Read-Only Server&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Pod Logs · .tfstate · NSGs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="ai_lane">
+      <mxGeometry x="18" y="48" width="160" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="ai_graph" value="&lt;b&gt;LangGraph SRE Agent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;Cyclical Root-Cause Loop&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="ai_lane">
+      <mxGeometry x="242" y="40" width="160" height="88" as="geometry"/>
+    </mxCell>
+    <mxCell id="ai_caf" value="&lt;b&gt;azure-caf-modular-iac Library&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;Bastion TLS Jumpbox · NAT Gateway · Micro-Segmented VNets&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="ai_lane">
+      <mxGeometry x="18" y="198" width="384" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="eai_1" value="Tool Bus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;fontColor=#22d3ee;labelBackgroundColor=#0b1322;fontSize=10;" edge="1" source="ai_mcp" target="ai_graph" parent="ai_lane">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="eai_2" value="Verify CAF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;startArrow=classic;endArrow=classic;fontColor=#a5b4fc;labelBackgroundColor=#0b1322;fontSize=10;" edge="1" source="ai_graph" target="ai_caf" parent="ai_lane">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="g_lane" value="STEP 04 · GATED GITOPS PR" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#10b981;fontColor=#10b981;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="725" y="58" width="235" height="295" as="geometry"/>
+    </mxCell>
+    <mxCell id="g_pr" value="&lt;b&gt;Draft Remediation PR&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;Minimal HCL / YAML Diff&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_lane">
+      <mxGeometry x="20" y="52" width="195" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="g_ci" value="&lt;b&gt;tfsec &amp;amp; Checkov CI Gate&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;Pre-Merge Security Scan&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_lane">
+      <mxGeometry x="20" y="132" width="195" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="g_human" value="&lt;b&gt;Human Engineer Approval&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;✔ Zero Blind Applies&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_lane">
+      <mxGeometry x="20" y="214" width="195" height="56" as="geometry"/>
+    </mxCell>
+    <mxCell id="eg1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;" edge="1" source="g_pr" target="g_ci" parent="g_lane">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="eg2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;" edge="1" source="g_ci" target="g_human" parent="g_lane">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_t_mcp" value="Signal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;fontColor=#22d3ee;labelBackgroundColor=#080d17;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="t_hook" target="ai_mcp" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="237" y="300"/>
+          <mxPoint x="237" y="142"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_ai_pr" value="Diff PR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.8;fontColor=#10b981;labelBackgroundColor=#080d17;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ai_graph" target="g_pr" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="702" y="142"/>
+          <mxPoint x="702" y="139"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

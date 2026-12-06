@@ -1,0 +1,99 @@
+<mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#080d17" math="0" shadow="0" adaptiveColors="none">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="&lt;b&gt;Axion 3-Tier Enterprise Azure Infrastructure&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· Micro-Segmented Subnets · Ubuntu 24.04 LTS · Child-Parent IaC&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry" />
+    </mxCell>
+
+    <mxCell id="iac_lane" value="IAC · CHILD-PARENT MODULES" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="225" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="ax_gh" value="&lt;b&gt;GitHub Actions Workflow&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;.github/workflows · Remote State&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iac_lane">
+      <mxGeometry x="15" y="46" width="195" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="ax_env" value="&lt;b&gt;environments / dev&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;main.tf · provider.tf · tfvars&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iac_lane">
+      <mxGeometry x="15" y="130" width="195" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="ax_mod" value="&lt;b&gt;1:1 Child Modules&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:9.5px&quot;&gt;RG · VNet · Subnet · PIP · Linux VM&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iac_lane">
+      <mxGeometry x="15" y="216" width="195" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="e_iac1" edge="1" parent="iac_lane" source="ax_gh" target="ax_env" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_iac2" edge="1" parent="iac_lane" source="ax_env" target="ax_mod" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="t1_lane" value="TIER 1 · FRONTEND (10.0.1.0/24)" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#22d3ee;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="280" y="58" width="205" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="ax_pip" value="&lt;b&gt;Static Public IP Ingress&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;azurerm_public_ip · Edge Entry&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="t1_lane">
+      <mxGeometry x="15" y="60" width="175" height="68" as="geometry" />
+    </mxCell>
+    <mxCell id="ax_ui" value="&lt;b&gt;Axion UI VM&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Ubuntu 24.04 LTS · Standard_B1s&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="t1_lane">
+      <mxGeometry x="15" y="180" width="175" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="e_ui1" edge="1" parent="t1_lane" source="ax_pip" target="ax_ui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="t2_lane" value="TIER 2 · BACKEND (10.0.2.0/24)" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#6366f1;fontColor=#a5b4fc;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="520" y="58" width="205" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="ax_tel" value="&lt;b&gt;Telemetry Query VM&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;Metrics &amp; Query Processing&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="t2_lane">
+      <mxGeometry x="15" y="60" width="175" height="78" as="geometry" />
+    </mxCell>
+    <mxCell id="ax_ing" value="&lt;b&gt;Ingestion VM&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;High-Throughput Event Stream&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="t2_lane">
+      <mxGeometry x="15" y="180" width="175" height="82" as="geometry" />
+    </mxCell>
+
+    <mxCell id="t3_lane" value="TIER 3 · DATA (10.0.3.0/24)" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#10b981;fontColor=#10b981;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="760" y="58" width="190" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="ax_db" value="&lt;b&gt;Database VM&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Relational / NoSQL Store&lt;br&gt;Isolated Data Subnet&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="t3_lane">
+      <mxGeometry x="20" y="96" width="150" height="128" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e_iac_t1" value="Deploy" edge="1" parent="1" source="ax_mod" target="ax_ui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;html=1;strokeColor=#10b981;fontColor=#10b981;labelBackgroundColor=#080d17;fontSize=9.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="262" y="310" />
+          <mxPoint x="262" y="279" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_ui_tel" edge="1" parent="1" source="ax_ui" target="ax_tel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.7;exitX=1;exitY=0.35;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="502" y="267" />
+          <mxPoint x="502" y="157" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_ui_ing" edge="1" parent="1" source="ax_ui" target="ax_ing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.7;exitX=1;exitY=0.65;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="502" y="291" />
+          <mxPoint x="502" y="279" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_tel_db" edge="1" parent="1" source="ax_tel" target="ax_db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.35;entryPerimeter=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="742" y="157" />
+          <mxPoint x="742" y="199" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_ing_db" edge="1" parent="1" source="ax_ing" target="ax_db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.7;entryPerimeter=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="742" y="279" />
+          <mxPoint x="742" y="244" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

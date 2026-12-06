@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Blueprints | Mihir Maurya</title>
+  <meta name="description" content="Interactive Architecture &amp; HCL Workbench by Mihir Maurya — Azure Hub-Spoke topology, Zero-Secret Key Vault, Dual CI/CD OIDC pipelines, and Agentic AI SRE workflows.">
+  <meta property="og:title" content="Architecture Blueprints | Mihir Maurya">
+  <meta property="og:description" content="Interactive SVG topologies, Terraform HCL specs, and Mermaid definitions for Azure Hub-Spoke, OIDC CI/CD, and Agentic SRE.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mihirmaurya-dev.github.io/profile.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <script>if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <!-- Floating Pill Header -->
+  <header class="header">
+    <div class="header-brand">
+      <a href="index.html">Mihir Maurya</a>
+      <span class="header-prompt">~/blueprints</span>
+    </div>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="blueprints.html" class="nav-link active" aria-current="page">Blueprints</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="projects.html" class="nav-link">Systems</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="terminal-trigger" id="open-terminal-btn" title="Open Interactive Terminal (Ctrl+K)">
+        <i class="fa-solid fa-terminal"></i>
+        <span>Shell</span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle Sound" title="Toggle Mechanical Click Sound">
+        <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+        <i class="fa-solid fa-sun" id="theme-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <nav class="mobile-nav-strip" aria-label="Mobile page navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="blueprints.html" class="nav-link active" aria-current="page">Blueprints</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="projects.html" class="nav-link">Systems</a>
+    </nav>
+
+    <!-- Page Intro Banner -->
+    <section class="card page-banner" aria-label="Architecture Blueprints Overview">
+      <div>
+        <span class="page-banner-eyebrow"><i class="fa-solid fa-compass-drafting"></i> System Design &amp; IaC Specs</span>
+        <h1 class="page-banner-title">Interactive Architecture Workbench</h1>
+        <p class="page-banner-sub">Inspect 11 native draw.io architecture diagrams spanning CI/CD OIDC, Azure Hub-Spoke, CAF &amp; DevSecOps frameworks, IIS automation, FlexZone, and Agentic AI.</p>
+      </div>
+      <div class="page-banner-actions">
+        <a href="projects.html" class="btn btn-secondary">
+          <i class="fa-solid fa-cubes"></i>
+          <span>Explore Systems</span>
+        </a>
+        <button type="button" class="btn btn-primary" data-open-resume="brief">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Resume</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Architecture & HCL Workbench -->
+    <section id="architecture" class="frame workbench-frame" aria-label="Interactive Architecture Blueprint Workbench">
+      <div class="workbench-header">
+        <div class="workbench-title-block">
+          <span class="workbench-eyebrow"><i class="fa-solid fa-compass-drafting"></i> Interactive Architecture Workbench</span>
+          <h2 class="workbench-title" id="arch-modal-heading">Enterprise DevOps &amp; Dual CI/CD Ecosystem</h2>
+        </div>
+        <div class="workbench-controls" role="tablist" aria-label="Blueprint view modes">
+          <button type="button" class="arch-sim-btn" id="simulate-pipeline-btn" title="Run animated step-by-step trace">
+            <i class="fa-solid fa-play"></i>
+            <span id="sim-btn-label">Simulate Pipeline</span>
+          </button>
+          <button type="button" class="arch-tab-btn active" id="tab-svg-btn" role="tab" aria-selected="true">Diagram</button>
+          <button type="button" class="arch-tab-btn" id="tab-hcl-btn" role="tab" aria-selected="false">HCL / Spec</button>
+          <button type="button" class="arch-tab-btn" id="tab-mermaid-btn" role="tab" aria-selected="false">Mermaid</button>
+        </div>
+      </div>
+
+      <!-- Blueprint Switcher -->
+      <div class="arch-project-bar">
+        <div class="arch-project-pills" role="tablist" aria-label="Select architecture blueprint">
+          <button type="button" class="project-switch-btn active" id="switch-devops-btn" data-blueprint="devops">
+            <i class="fa-solid fa-diagram-project"></i>
+            01 · master-devsecops-pipeline
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-hubspoke-btn" data-blueprint="hubspoke">
+            <i class="fa-solid fa-network-wired"></i>
+            02 · azure-hub-spoke
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-agentic-btn" data-blueprint="agentic">
+            <i class="fa-solid fa-robot"></i>
+            03 · agentic-ai-devops
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-caf-btn" data-blueprint="caf">
+            <i class="fa-solid fa-cubes"></i>
+            04 · azure-caf-modular-iac
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-axion-btn" data-blueprint="axion">
+            <i class="fa-solid fa-server"></i>
+            05 · axion-enterprise-infra
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-genesis-btn" data-blueprint="genesis">
+            <i class="fa-solid fa-shield-halved"></i>
+            06 · genesis-iac-security
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-masterpipeline-btn" data-blueprint="masterpipeline">
+            <i class="fa-solid fa-code-branch"></i>
+            07 · Master_PipeLine
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-tflib-btn" data-blueprint="tflib">
+            <i class="fa-solid fa-scale-balanced"></i>
+            08 · Terraform &amp; CI-CD
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-iis-btn" data-blueprint="iis">
+            <i class="fa-brands fa-microsoft"></i>
+            09 · azure-devops-iis
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-flexzone-btn" data-blueprint="flexzone">
+            <i class="fa-solid fa-cloud-bolt"></i>
+            10 · FlexZone API
+          </button>
+          <button type="button" class="project-switch-btn" id="switch-medikiosk-btn" data-blueprint="medikiosk">
+            <i class="fa-solid fa-notes-medical"></i>
+            11 · medikiosk-sih26047
+          </button>
+        </div>
+        <span style="font-size: 11px; color: var(--ink-muted); font-family: var(--font-mono);" id="arch-sub-meta">OIDC Federation · Self-Hosted JIT Agents · pool: server Gates</span>
+      </div>
+
+      <div class="workbench-body">
+        <!-- Diagram + Node Inspector -->
+        <div class="svg-view" id="arch-svg-view">
+          <div class="svg-diagram-container">
+            <div class="drawio-toolbar">
+              <div class="drawio-meta">
+                <span class="drawio-badge"><i class="fa-solid fa-diagram-project"></i> draw.io</span>
+                <span id="drawio-filename-label">diagrams/dual-cicd-pipeline.drawio.svg</span>
+              </div>
+              <div class="drawio-actions">
+                <a href="diagrams/dual-cicd-pipeline.drawio" id="download-drawio-btn" class="drawio-action-link" download>
+                  <i class="fa-solid fa-download"></i>
+                  <span>Download .drawio</span>
+                </a>
+                <a href="https://app.diagrams.net/" id="open-drawio-url" class="drawio-action-link" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-up-right-from-square"></i>
+                  <span>Edit in draw.io</span>
+                </a>
+              </div>
+            </div>
+            <div class="drawio-diagram-frame">
+              <img id="drawio-diagram-img" class="drawio-diagram-img" src="diagrams/dual-cicd-pipeline.drawio.svg" alt="Enterprise DevOps &amp; Dual CI/CD Ecosystem draw.io architecture diagram" />
+            </div>
+          </div>
+
+          <div class="stage-pills-bar" id="stage-pills" role="tablist" aria-label="Architecture stage inspector selector">
+            <button type="button" class="stage-pill-btn selected" data-stage="1">
+              <span class="stage-pill-num">STAGE 01</span>
+              <span class="stage-pill-title">Diff &amp; Secret Gate</span>
+            </button>
+            <button type="button" class="stage-pill-btn" data-stage="2">
+              <span class="stage-pill-num">STAGE 02</span>
+              <span class="stage-pill-title">JIT Agents &amp; FinOps</span>
+            </button>
+            <button type="button" class="stage-pill-btn" data-stage="3">
+              <span class="stage-pill-num">STAGE 03</span>
+              <span class="stage-pill-title">OIDC &amp; Server Gate</span>
+            </button>
+            <button type="button" class="stage-pill-btn" data-stage="4">
+              <span class="stage-pill-num">STAGE 04</span>
+              <span class="stage-pill-title">Isolated States</span>
+            </button>
+          </div>
+
+          <!-- Node Details Inspector -->
+          <div class="arch-inspector" id="arch-inspector" style="margin-top: 14px;">
+            <div class="inspector-header">
+              <span class="inspector-title" id="inspector-title"></span>
+              <div class="inspector-badges">
+                <span class="inspector-status" id="inspector-status"></span>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="inspector-repo-link" id="inspector-repo-link">
+                  <i class="fa-brands fa-github"></i>
+                  <span id="inspector-repo-label">Inspect Repo</span>
+                </a>
+              </div>
+            </div>
+            <p class="inspector-desc" id="inspector-desc"></p>
+          </div>
+        </div>
+
+        <!-- Terraform HCL / Pipeline Spec View -->
+        <div class="code-view" id="arch-hcl-view">
+          <div class="code-pre-header">
+            <span style="font-size: 12px; color: var(--ink-muted); font-family: var(--font-mono);" id="hcl-filename">azure-pipelines.yml / main.tf</span>
+            <button type="button" class="arch-tab-btn" id="copy-hcl-btn"><i class="fa-regular fa-copy"></i> Copy Snippet</button>
+          </div>
+          <pre class="code-pre" id="hcl-code"></pre>
+        </div>
+
+        <!-- Mermaid Source View -->
+        <div class="code-view" id="arch-mermaid-view">
+          <div class="code-pre-header">
+            <span style="font-size: 12px; color: var(--ink-muted); font-family: var(--font-mono);">Mermaid.js Topology Definition</span>
+            <button type="button" class="arch-tab-btn" id="copy-mermaid-btn"><i class="fa-regular fa-copy"></i> Copy Mermaid</button>
+          </div>
+          <pre class="code-pre" id="mermaid-code"></pre>
+        </div>
+      </div>
+
+      <div class="workbench-footer">
+        <span><i class="fa-regular fa-hand-pointer"></i> Select any stage pill above or run Simulate to inspect its engineering controls</span>
+        <a href="https://github.com/MihirMaurya-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">
+          <i class="fa-brands fa-github"></i>
+          <span>All Repositories</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Live Telemetry Footer -->
+    <footer class="telemetry-footer">
+      <div class="telemetry-left">
+        <span class="status-indicator">
+          <span class="pulse-dot"></span>
+          All Systems Operational
+        </span>
+        <span>·</span>
+        <span>Region: centralindia</span>
+        <span>·</span>
+        <span>Press <code>Ctrl+K</code> for Shell</span>
+      </div>
+      <div class="telemetry-right">
+        <span id="live-clock">IST --:--:--</span>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>

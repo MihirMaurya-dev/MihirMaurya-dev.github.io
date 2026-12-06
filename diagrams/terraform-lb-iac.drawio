@@ -1,0 +1,83 @@
+<mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#080d17" math="0" shadow="0" adaptiveColors="none">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="&lt;b&gt;Terraform &amp; CI-CD Core Azure Library&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· Load Balancer Lab · Blob Lease Backend · TFLint &amp; Checkov&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry" />
+    </mxCell>
+
+    <mxCell id="tl_p" value="STEP 01 · PR &amp; COMPLIANCE" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="230" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_pr" value="&lt;b&gt;PR Verification Workflows&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;GitHub Actions &amp; azure-pipelines-pr.yml&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_p">
+      <mxGeometry x="15" y="46" width="200" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_chk" value="&lt;b&gt;TFLint &amp; Checkov Scan&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;CIS Azure Baseline + Var Validation&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_p">
+      <mxGeometry x="15" y="136" width="200" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_state" value="&lt;b&gt;Blob Lease Remote State&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;Concurrency Lock · Plan -out Artifact&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_p">
+      <mxGeometry x="20" y="222" width="190" height="74" as="geometry" />
+    </mxCell>
+    <mxCell id="etl1" edge="1" parent="tl_p" source="tl_pr" target="tl_chk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="etl2" edge="1" parent="tl_p" source="tl_chk" target="tl_state" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="tl_m" value="STEP 02 · DRY INFRA MODULES" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#6366f1;fontColor=#a5b4fc;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="290" y="58" width="265" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_rg" value="&lt;b&gt;resource-group Foundation&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;CAF Naming · Regional Tagging&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_m">
+      <mxGeometry x="15" y="48" width="235" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_net" value="&lt;b&gt;VNet · Subnet · NSG Priority&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Micro-Segmented Subnet Slicing&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_m">
+      <mxGeometry x="15" y="138" width="235" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_demo" value="&lt;b&gt;terraform-azure-demo&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Automated Plan/Apply + Identity&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_m">
+      <mxGeometry x="15" y="228" width="235" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="etl3" edge="1" parent="tl_m" source="tl_rg" target="tl_net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="etl4" edge="1" parent="tl_m" source="tl_net" target="tl_demo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="tl_lb" value="STEP 03 · AZURE STANDARD LOAD BALANCER LAB" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#22d3ee;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="595" y="58" width="355" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_fip" value="&lt;b&gt;Frontend IP Configuration&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;Public / Internal Standard SKU Ingress&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_lb">
+      <mxGeometry x="20" y="46" width="315" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_rule" value="&lt;b&gt;LB Rules &amp; TCP Health Probes&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Port Routing &amp; Active Node Polling&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_lb">
+      <mxGeometry x="20" y="136" width="315" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="tl_pool" value="&lt;b&gt;Backend Address Pool&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;HA Multi-Instance Compute Targets&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="tl_lb">
+      <mxGeometry x="20" y="228" width="315" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="etl5" edge="1" parent="tl_lb" source="tl_fip" target="tl_rule" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="etl6" value="Distribute" edge="1" parent="tl_lb" source="tl_rule" target="tl_pool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;fontColor=#10b981;labelBackgroundColor=#0b1322;fontSize=9.5;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="etl_1_2" edge="1" parent="1" source="tl_state" target="tl_rg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="270" y="317" />
+          <mxPoint x="270" y="138" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="etl_2_3" edge="1" parent="1" source="tl_demo" target="tl_fip" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="575" y="318" />
+          <mxPoint x="575" y="134" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,94 @@
+<mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0" background="#080d17" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="title" value="&lt;b&gt;Azure Hub-Spoke &amp;amp; Zero-Secret Key Vault Topology&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· for_each Subnets · Gateway Transit · Private Link&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="940" height="32" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="edge_zone" value="EDGE &amp; ADMIN INGRESS" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="210" height="320" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_user" value="&lt;b&gt;HTTPS Clients&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;Public Web Traffic&lt;/font&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="edge_zone">
+      <mxGeometry x="30" y="40" width="150" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_cf" value="&lt;b&gt;Cloudflare CDN / WAF&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;~30% Faster Edge + TLS&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="edge_zone">
+      <mxGeometry x="15" y="136" width="180" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_admin" value="&lt;b&gt;DevOps Admin TLS&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;✔ No Public SSH / RDP&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="edge_zone">
+      <mxGeometry x="15" y="236" width="180" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="ee1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;" edge="1" source="e_user" target="e_cf" parent="edge_zone">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="hub_vnet" value="HUB VNET (for_each · &lt;15m IaC)" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#22d3ee;strokeWidth=1.5;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="275" y="58" width="265" height="320" as="geometry"/>
+    </mxCell>
+    <mxCell id="h_agw" value="&lt;b&gt;ApplicationGatewaySubnet&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Azure Application Gateway (WAF)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="hub_vnet">
+      <mxGeometry x="15" y="44" width="235" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="h_fw" value="&lt;b&gt;AzureFirewallSubnet &amp;amp; NSGs&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;Scoped East-West Inspection&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="hub_vnet">
+      <mxGeometry x="15" y="112" width="235" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="h_vpn" value="&lt;b&gt;GatewaySubnet (VPN Transit)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;allow_gateway_transit = true&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="hub_vnet">
+      <mxGeometry x="15" y="180" width="235" height="54" as="geometry"/>
+    </mxCell>
+    <mxCell id="h_bas" value="&lt;b&gt;AzureBastionSubnet&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Zero-Public-IP Jumpbox Tunnel&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="hub_vnet">
+      <mxGeometry x="15" y="248" width="235" height="54" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="spokes" value="SPOKES · WORKLOADS &amp; SECRET ZERO" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="625" y="58" width="335" height="320" as="geometry"/>
+    </mxCell>
+    <mxCell id="sp_vms" value="&lt;b&gt;Spoke-Dev / Spoke-Prod VMs (3x)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;System Managed Identity (IMDS) · Load-Balanced&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="spokes">
+      <mxGeometry x="22" y="44" width="290" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="sp_pe" value="&lt;b&gt;PrivateEndpointSubnet&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;privatelink.vaultcore.azure.net&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="spokes">
+      <mxGeometry x="22" y="146" width="290" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="sp_kv" value="&lt;b&gt;Azure Key Vault (Zero-Secret)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Entra RBAC · Purge Protection · Private Only&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="spokes">
+      <mxGeometry x="22" y="232" width="290" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_vm_pe" value="IMDS Token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;fontColor=#22d3ee;labelBackgroundColor=#0b1322;fontSize=10;" edge="1" source="sp_vms" target="sp_pe" parent="spokes">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_pe_kv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.8;" edge="1" source="sp_pe" target="sp_kv" parent="spokes">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_cf_agw" value="TLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;fontColor=#22d3ee;labelBackgroundColor=#080d17;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="e_cf" target="h_agw" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="252" y="223"/>
+          <mxPoint x="252" y="129"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_adm_bas" value="TLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#10b981;strokeWidth=1.6;fontColor=#10b981;labelBackgroundColor=#080d17;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="e_admin" target="h_bas" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="252" y="323"/>
+          <mxPoint x="252" y="333"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_hub_sp_peer" value="VNet Peering" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#a5b4fc;labelBackgroundColor=#080d17;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" source="h_agw" target="sp_vms" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="582" y="129"/>
+          <mxPoint x="582" y="126"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_bas_vms" value="Bastion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#10b981;strokeWidth=1.6;fontColor=#10b981;labelBackgroundColor=#080d17;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" source="h_bas" target="sp_vms" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="582" y="333"/>
+          <mxPoint x="582" y="153"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,30 @@
+# OS & Explorer metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# draw.io temporary & backup files
+*.bkp
+*.drawio.bkp
+~$*
+
+# Node / Build / Temp artifacts
+node_modules/
+dist/
+*.log
+*.tmp
+*.bak
+tmp/
+scratch/
+
+# Local environment & AI assistant context
+.env
+.env.*
+GEMINI.md

@@ -1,0 +1,86 @@
+<mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#080d17" math="0" shadow="0" adaptiveColors="none">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="&lt;b&gt;MediKiosk (SIH 2026 · SIH26047)&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· FastAPI Async Backend · Multi-LLM Fallback (Groq + Gemini OCR) · Doctor Queue&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry" />
+    </mxCell>
+
+    <mxCell id="mk_s1" value="STEP 01 · PATIENT KIOSK EDGE" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#22d3ee;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="235" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="mk_auth" value="&lt;b&gt;14-Digit ABHA ID &amp; Consent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Patient Kiosk Entry · index.html&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mk_s1">
+      <mxGeometry x="15" y="46" width="205" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="mk_chat" value="&lt;b&gt;Voice / Text Intake Interview&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;SOCRATES + AYUSH + Red Flags&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mk_s1">
+      <mxGeometry x="15" y="132" width="205" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="mk_scan" value="&lt;b&gt;Document Scan Upload&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;Prescriptions &amp; Lab PDFs/Images&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mk_s1">
+      <mxGeometry x="15" y="222" width="205" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="emk1" edge="1" parent="mk_s1" source="mk_auth" target="mk_chat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="emk2" edge="1" parent="mk_s1" source="mk_chat" target="mk_scan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="mk_s2" value="STEP 02 · HYBRID MULTI-LLM ENGINE (FASTAPI)" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#6366f1;fontColor=#a5b4fc;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="295" y="58" width="355" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="mk_groq" value="&lt;b&gt;Groq Llama 3.3&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;Sub-Second Triage Dialogue&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mk_s2">
+      <mxGeometry x="15" y="52" width="152" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="mk_gem" value="&lt;b&gt;Google Gemini Flash&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Multimodal OCR Fallback&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mk_s2">
+      <mxGeometry x="188" y="52" width="152" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="mk_soap" value="&lt;b&gt;Structured S-O-A-P Clinical Engine&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Context Merge + session_data.json Store&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mk_s2">
+      <mxGeometry x="15" y="180" width="325" height="86" as="geometry" />
+    </mxCell>
+    <mxCell id="emk3" edge="1" parent="mk_s2" source="mk_groq" target="mk_soap" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="emk4" edge="1" parent="mk_s2" source="mk_gem" target="mk_soap" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="mk_s3" value="STEP 03 · REAL-TIME DOCTOR CONSOLE" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#10b981;fontColor=#10b981;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="690" y="58" width="260" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="mk_q" value="&lt;b&gt;Live Patient Queue&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;/doctor-panel · S-O-A-P + OCR Modal&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mk_s3">
+      <mxGeometry x="15" y="54" width="230" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="mk_app" value="&lt;b&gt;Doctor Approval &amp; Live Status&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Instant Kiosk Push (No Refresh)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mk_s3">
+      <mxGeometry x="15" y="182" width="230" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="emk5" edge="1" parent="mk_s3" source="mk_q" target="mk_app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="emk_chat_groq" edge="1" parent="1" source="mk_chat" target="mk_groq" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="275" y="221" />
+          <mxPoint x="275" y="146" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="emk_scan_gem" value="OCR" edge="1" parent="1" source="mk_scan" target="mk_gem" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.7;fontColor=#22d3ee;labelBackgroundColor=#080d17;fontSize=9.5;exitX=1;exitY=0.5;entryX=0.5;entryY=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="275" y="311" />
+          <mxPoint x="275" y="96" />
+          <mxPoint x="559" y="96" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="emk_soap_q" edge="1" parent="1" source="mk_soap" target="mk_q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="670" y="281" />
+          <mxPoint x="670" y="150" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

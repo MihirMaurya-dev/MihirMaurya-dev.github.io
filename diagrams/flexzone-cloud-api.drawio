@@ -1,0 +1,80 @@
+<mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#080d17" math="0" shadow="0" adaptiveColors="none">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="&lt;b&gt;FlexZone — Live Cloud Fitness API (b18g119.online)&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· Cloudflare Edge · Terraform Azure VM + NSG · PHP 8.x &amp; MySQL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry" />
+    </mxCell>
+
+    <mxCell id="fz_c" value="TIER 01 · CLIENT &amp; CLOUDFLARE EDGE" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="235" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="fz_ui" value="&lt;b&gt;Vanilla JS ES6+ &amp; Chart.js&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;HUD Timer · Garage · Onboarding&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="fz_c">
+      <mxGeometry x="15" y="52" width="205" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="fz_cf" value="&lt;b&gt;Cloudflare CDN / WAF&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;b18g119.online · ~30% Faster Edge&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="fz_c">
+      <mxGeometry x="15" y="176" width="205" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="efz1" edge="1" parent="fz_c" source="fz_ui" target="fz_cf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="fz_az" value="TIER 02 · TERRAFORM AZURE VM" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#22d3ee;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="295" y="58" width="215" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="fz_nsg" value="&lt;b&gt;Scoped Azure NSG&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Ports 80/443 · Unauthorized Blocked&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="fz_az">
+      <mxGeometry x="15" y="52" width="185" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="fz_vm" value="&lt;b&gt;Ubuntu Azure VM (IaC)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Terraform-Provisioned Runtime&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="fz_az">
+      <mxGeometry x="15" y="176" width="185" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="efz2" edge="1" parent="fz_az" source="fz_nsg" target="fz_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="fz_api" value="TIER 03 · PHP 8.X API" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#6366f1;fontColor=#a5b4fc;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="550" y="58" width="205" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="fz_rest" value="&lt;b&gt;PHP 8.x REST Engine&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;Sub-200ms Response · Secure Sessions&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="fz_api">
+      <mxGeometry x="15" y="52" width="175" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="fz_eng" value="&lt;b&gt;Mifflin-St Jeor &amp; MET&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;Streaks · CSV Export · Routine Engine&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="fz_api">
+      <mxGeometry x="15" y="176" width="175" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="efz3" edge="1" parent="fz_api" source="fz_rest" target="fz_eng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="fz_db" value="TIER 04 · DATA LAYER" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#10b981;fontColor=#10b981;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="790" y="58" width="160" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="fz_mysql" value="&lt;b&gt;MySQL / MariaDB&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;flexzone Schema (FKs)&lt;br&gt;Local Port 3307&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="fz_db">
+      <mxGeometry x="15" y="96" width="130" height="126" as="geometry" />
+    </mxCell>
+
+    <mxCell id="efz_1_2" value="TLS" edge="1" parent="1" source="fz_cf" target="fz_nsg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;fontColor=#22d3ee;labelBackgroundColor=#080d17;fontSize=9.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="275" y="275" />
+          <mxPoint x="275" y="146" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="efz_2_3" edge="1" parent="1" source="fz_vm" target="fz_rest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="530" y="275" />
+          <mxPoint x="530" y="148" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="efz_3_4" value="PDO" edge="1" parent="1" source="fz_eng" target="fz_mysql" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.8;fontColor=#10b981;labelBackgroundColor=#080d17;fontSize=9.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="772" y="275" />
+          <mxPoint x="772" y="217" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

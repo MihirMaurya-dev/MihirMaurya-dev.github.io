@@ -1,0 +1,131 @@
+<mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#080d17" math="0" shadow="0" adaptiveColors="none">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="&lt;b&gt;Azure CAF Modular Infrastructure Framework&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· Isolated Environments · Bastion TLS · NAT Gateway&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry" />
+    </mxCell>
+
+    <mxCell id="env_lane" value="TIER 01 · ROOT ENVIRONMENTS" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="220" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="env_dev" value="&lt;b&gt;Environments / Dev&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;main.tf · variables.tf · Isolated State&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="env_lane">
+      <mxGeometry x="15" y="48" width="190" height="68" as="geometry" />
+    </mxCell>
+    <mxCell id="env_prod" value="&lt;b&gt;Environments / Prod&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Prod Sizing · Security Guardrails&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="env_lane">
+      <mxGeometry x="15" y="142" width="190" height="68" as="geometry" />
+    </mxCell>
+    <mxCell id="env_ops" value="&lt;b&gt;DevOps Operator (TLS)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;Zero Public Compute IP Access&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="env_lane">
+      <mxGeometry x="15" y="236" width="190" height="62" as="geometry" />
+    </mxCell>
+
+    <mxCell id="mod_lane" value="TIER 02 · REUSABLE CAF MODULES (/modules)" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#22d3ee;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="280" y="58" width="320" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="mod_rg" value="&lt;b&gt;resource_group&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:9.5px&quot;&gt;RG &amp; Tag Governance&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mod_lane">
+      <mxGeometry x="15" y="46" width="138" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="mod_vnet" value="&lt;b&gt;virtual_network&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:9.5px&quot;&gt;Address Space &amp; DNS&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mod_lane">
+      <mxGeometry x="167" y="46" width="138" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="mod_snet" value="&lt;b&gt;subnet + public_ip&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:9.5px&quot;&gt;NSG Binding &amp; Standard PIP&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mod_lane">
+      <mxGeometry x="15" y="122" width="290" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="mod_vm" value="&lt;b&gt;virtual_machine Module&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:9.5px&quot;&gt;Managed Disks &amp; OS Profiles (Private VNet)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mod_lane">
+      <mxGeometry x="28" y="192" width="264" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="mod_nat" value="&lt;b&gt;NAT gateway&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:9.5px&quot;&gt;Static Outbound Egress&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mod_lane">
+      <mxGeometry x="15" y="252" width="138" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="mod_bas" value="&lt;b&gt;bastion&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:9.5px&quot;&gt;Zero-Public-IP TLS&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mod_lane">
+      <mxGeometry x="167" y="252" width="138" height="54" as="geometry" />
+    </mxCell>
+
+    <mxCell id="rt_lane" value="TIER 03 · PROVISIONED AZURE TOPOLOGY" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#10b981;fontColor=#10b981;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="640" y="58" width="310" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="rt_bas" value="&lt;b&gt;Azure Bastion Host&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;AzureBastionSubnet · TLS Portal SSH/RDP&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="rt_lane">
+      <mxGeometry x="15" y="46" width="280" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="rt_vm" value="&lt;b&gt;Micro-Segmented Workload VMs&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Private Subnets + NSGs · Zero Public IPs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="rt_lane">
+      <mxGeometry x="15" y="138" width="280" height="68" as="geometry" />
+    </mxCell>
+    <mxCell id="rt_nat" value="&lt;b&gt;NAT Gateway Egress IP&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;Deterministic Static Outbound Internet&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="rt_lane">
+      <mxGeometry x="15" y="236" width="280" height="62" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e_m1" edge="1" parent="mod_lane" source="mod_rg" target="mod_snet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_m2" edge="1" parent="mod_lane" source="mod_vnet" target="mod_snet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_m3" edge="1" parent="mod_lane" source="mod_snet" target="mod_nat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="7" y="149" />
+          <mxPoint x="7" y="279" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_m4" edge="1" parent="mod_lane" source="mod_snet" target="mod_bas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="313" y="149" />
+          <mxPoint x="313" y="279" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_m5" edge="1" parent="mod_lane" source="mod_snet" target="mod_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_rt1" value="Private Tunnel" edge="1" parent="rt_lane" source="rt_bas" target="rt_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;html=1;strokeColor=#10b981;fontColor=#10b981;labelBackgroundColor=#0b1322;fontSize=9.5;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_rt2" value="Outbound SNAT" edge="1" parent="rt_lane" source="rt_vm" target="rt_nat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;fontColor=#f59e0b;labelBackgroundColor=#0b1322;fontSize=9.5;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e_d1" edge="1" parent="1" source="env_dev" target="mod_rg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="260" y="140" />
+          <mxPoint x="260" y="131" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_p1" edge="1" parent="1" source="env_prod" target="mod_snet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="260" y="234" />
+          <mxPoint x="260" y="207" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_mod_rt1" edge="1" parent="1" source="mod_bas" target="rt_bas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="622" y="337" />
+          <mxPoint x="622" y="135" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_mod_rt2" edge="1" parent="1" source="mod_vm" target="rt_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="612" y="272" />
+          <mxPoint x="612" y="230" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_mod_rt3" edge="1" parent="1" source="mod_nat" target="rt_nat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;strokeWidth=1.6;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="364" y="392" />
+          <mxPoint x="631" y="392" />
+          <mxPoint x="631" y="325" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

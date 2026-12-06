@@ -1,0 +1,94 @@
+<mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#080d17" math="0" shadow="0" adaptiveColors="none">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="&lt;b&gt;Genesis Enterprise Azure IaC &amp; Security Framework&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· Custom .gitleaks.toml · Recursive TFLint · Trivy Config Scan&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry" />
+    </mxCell>
+
+    <mxCell id="g_sec" value="GATE 01 · SHIFT-LEFT SECURITY" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#10b981;fontColor=#10b981;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="265" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="g_gl" value="&lt;b&gt;Custom .gitleaks.toml&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Detects cleartext .tfvars passwords&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_sec">
+      <mxGeometry x="15" y="46" width="235" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="g_tfl" value="&lt;b&gt;tflint --recursive&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Syntax, types &amp; naming enforcement&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_sec">
+      <mxGeometry x="15" y="132" width="235" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="g_trv" value="&lt;b&gt;trivy config --tf-vars&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;Blocks permissive NSG / IaC drift&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_sec">
+      <mxGeometry x="15" y="218" width="235" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="eg1" edge="1" parent="g_sec" source="g_gl" target="g_tfl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="eg2" edge="1" parent="g_sec" source="g_tfl" target="g_trv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="g_ci" value="GATE 02 · PIPELINE &amp; ROOT CALLER" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#6366f1;fontColor=#a5b4fc;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="325" y="58" width="255" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="g_ado" value="&lt;b&gt;azure-pipelines.yml&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;Multi-Stage CI/CD Validation&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_ci">
+      <mxGeometry x="25" y="46" width="205" height="92" as="geometry" />
+    </mxCell>
+    <mxCell id="g_env" value="&lt;b&gt;env / dev Root Layer&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;main.tf · providers.tf · terraform.tfvars&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_ci">
+      <mxGeometry x="15" y="182" width="225" height="86" as="geometry" />
+    </mxCell>
+    <mxCell id="eg_ci" value="Pass" edge="1" parent="g_ci" source="g_ado" target="g_env" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;fontColor=#a5b4fc;labelBackgroundColor=#0b1322;fontSize=10;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="g_mod" value="STAGE 03 · MODULAR AZURE FOUNDATION" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#22d3ee;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="620" y="58" width="330" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="gm_rg" value="&lt;b&gt;modules / RG&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:9.5px&quot;&gt;RG &amp; Tag Governance&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_mod">
+      <mxGeometry x="15" y="48" width="142" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="gm_vnet" value="&lt;b&gt;modules / VNET&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:9.5px&quot;&gt;Address Space&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_mod">
+      <mxGeometry x="173" y="48" width="142" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="gm_snet" value="&lt;b&gt;modules / SNET&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:9.5px&quot;&gt;Subnet + NSG Binding&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_mod">
+      <mxGeometry x="15" y="136" width="142" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="gm_pip" value="&lt;b&gt;modules / PIP&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:9.5px&quot;&gt;Public IP Allocation&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_mod">
+      <mxGeometry x="173" y="136" width="142" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="gm_vm" value="&lt;b&gt;modules / VM&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Hardened Compute Provisioned&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="g_mod">
+      <mxGeometry x="15" y="226" width="300" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="em1" edge="1" parent="g_mod" source="gm_rg" target="gm_vnet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="em2" edge="1" parent="g_mod" source="gm_vnet" target="gm_snet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="244" y="121" />
+          <mxPoint x="86" y="121" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="em3" edge="1" parent="g_mod" source="gm_snet" target="gm_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.237;entryY=0;entryDx=0;entryDy=0;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="em4" edge="1" parent="g_mod" source="gm_pip" target="gm_vm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.763;entryY=0;entryDx=0;entryDy=0;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e_g1_g2" edge="1" parent="1" source="g_trv" target="g_ado" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="305" y="309" />
+          <mxPoint x="305" y="150" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_g2_g3" edge="1" parent="1" source="g_env" target="gm_rg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="600" y="283" />
+          <mxPoint x="600" y="135" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

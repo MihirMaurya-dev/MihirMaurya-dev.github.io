@@ -1,0 +1,130 @@
+<mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0" background="#080d17" adaptiveColors="none">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="title" value="&lt;b&gt;Enterprise DevOps &amp;amp; Dual CI/CD Ecosystem&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· GitHub Actions (OIDC) &amp;amp; Azure DevOps YAML&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="s1" value="STAGE 01 · DIFF &amp; SECRETS" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="210" height="320" as="geometry"/>
+    </mxCell>
+    <mxCell id="s1_pr" value="&lt;b&gt;Git PR / Monorepo Push&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;fetch-depth: 0 · GitHub &amp;amp; ADO&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s1">
+      <mxGeometry x="15" y="42" width="180" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="s1_diff" value="&lt;b&gt;Changed-Files Matrix&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;tj-actions / PowerShell Diff&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s1">
+      <mxGeometry x="15" y="114" width="180" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="s1_sec" value="&lt;b&gt;Gitleaks &amp;amp; TruffleHog&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;✔ 0 Secrets (--only-verified)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s1">
+      <mxGeometry x="15" y="186" width="180" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="s1_lint" value="&lt;b&gt;terraform fmt &amp;amp; TFLint&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;Module Syntax &amp;amp; Lint&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s1">
+      <mxGeometry x="15" y="256" width="180" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_s1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;" edge="1" source="s1_pr" target="s1_diff" parent="s1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_s1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;" edge="1" source="s1_diff" target="s1_sec" parent="s1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_s1_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;" edge="1" source="s1_sec" target="s1_lint" parent="s1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="s2" value="STAGE 02 · JIT RUNNERS &amp; FINOPS" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="265" y="58" width="225" height="320" as="geometry"/>
+    </mxCell>
+    <mxCell id="s2_jit" value="&lt;b&gt;Self-Hosted JIT Pools&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Velociraptor (Win) · T-Rex (Linux)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s2">
+      <mxGeometry x="15" y="42" width="195" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="s2_sast" value="&lt;b&gt;tfsec &amp;amp; Checkov Gates&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;SARIF (GitHub) &amp;amp; JUnit (ADO)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s2">
+      <mxGeometry x="15" y="122" width="195" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="s2_finops" value="&lt;b&gt;FinOps Cost Telemetry&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;Infracost + Azure Retail Prices API&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s2">
+      <mxGeometry x="15" y="202" width="195" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="s2_note" value="&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;✔ Pinned binaries via PowerShell JIT&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="s2">
+      <mxGeometry x="10" y="274" width="205" height="26" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_s2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;" edge="1" source="s2_jit" target="s2_sast" parent="s2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_s2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;" edge="1" source="s2_sast" target="s2_finops" parent="s2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="s3" value="STAGE 03 · OIDC &amp; SERVERLESS GATE" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="525" y="58" width="215" height="320" as="geometry"/>
+    </mxCell>
+    <mxCell id="s3_oidc" value="&lt;b&gt;Entra ID OIDC Federation&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;ARM_USE_OIDC · 0 Secrets&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s3">
+      <mxGeometry x="15" y="42" width="185" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="s3_gate" value="&lt;b&gt;Agentless Approval&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;pool: server Gate&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s3">
+      <mxGeometry x="22" y="122" width="171" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="s3_plan" value="&lt;b&gt;Locked Plan Artifact&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;terraform plan -out=.tfplan&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s3">
+      <mxGeometry x="15" y="242" width="185" height="58" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_s3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;" edge="1" source="s3_oidc" target="s3_gate" parent="s3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_s3_2" value="Approved" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;fontColor=#a5b4fc;labelBackgroundColor=#0b1322;fontSize=10;" edge="1" source="s3_gate" target="s3_plan" parent="s3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="s4" value="STAGE 04 · ISOLATED STATES" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="775" y="58" width="175" height="320" as="geometry"/>
+    </mxCell>
+    <mxCell id="s4_hub" value="&lt;b&gt;hub.tfstate&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:9.5px&quot;&gt;Transit VNet &amp;amp; KV&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#1e293b;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s4">
+      <mxGeometry x="22" y="44" width="130" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="s4_dev" value="&lt;b&gt;spoke-dev.tfstate&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:9.5px&quot;&gt;Dev Workloads&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#1e293b;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s4">
+      <mxGeometry x="22" y="136" width="130" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="s4_prod" value="&lt;b&gt;spoke-prod.tfstate&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:9.5px&quot;&gt;Prod VMs + AppGW&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="s4">
+      <mxGeometry x="22" y="228" width="130" height="66" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="s1_lint" target="s2_jit" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="247" y="338"/>
+          <mxPoint x="247" y="129"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="s2_finops" target="s3_oidc" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="507" y="289"/>
+          <mxPoint x="507" y="129"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_3_hub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="s3_plan" target="s4_hub" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="757" y="329"/>
+          <mxPoint x="757" y="135"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_3_dev" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="s3_plan" target="s4_dev" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="757" y="329"/>
+          <mxPoint x="757" y="227"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_3_prod" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="s3_plan" target="s4_prod" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="757" y="329"/>
+          <mxPoint x="757" y="319"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

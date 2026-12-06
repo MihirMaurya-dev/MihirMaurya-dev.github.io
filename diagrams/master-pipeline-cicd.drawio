@@ -1,0 +1,98 @@
+<mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#080d17" math="0" shadow="0" adaptiveColors="none">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="&lt;b&gt;Master_PipeLine · Autonomous Multi-Directory Terraform CI/CD Bot&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· Pre-Commit Hooks · Dynamic Matrix · Infracost PR Bot&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry" />
+    </mxCell>
+
+    <mxCell id="mp_s1" value="STAGE 01 · CLIENT PRE-COMMIT" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="215" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_hook" value="&lt;b&gt;.pre-commit-config.yaml&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;Pre-Commit v4.4+ Hooks&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s1">
+      <mxGeometry x="15" y="46" width="185" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_tf" value="&lt;b&gt;pre-commit-terraform&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;fmt · validate · detect-private-key&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s1">
+      <mxGeometry x="15" y="136" width="185" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_push" value="&lt;b&gt;Clean PR Push&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;✔ Blocked Bad Local Commits&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s1">
+      <mxGeometry x="15" y="228" width="185" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="emp1" edge="1" parent="mp_s1" source="mp_hook" target="mp_tf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="emp2" edge="1" parent="mp_s1" source="mp_tf" target="mp_push" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="mp_s2" value="STAGE 02 · MATRIX PATH DISCOVERY" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#6366f1;fontColor=#a5b4fc;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="270" y="58" width="215" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_diff" value="&lt;b&gt;terraform.yml Trigger&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Changed-Dir Path Filter&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s2">
+      <mxGeometry x="15" y="48" width="185" height="68" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_mat" value="&lt;b&gt;Dynamic Matrix Fan-Out&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;Isolated Parallel Jobs / Dir&lt;/font&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s2">
+      <mxGeometry x="15" y="148" width="185" height="106" as="geometry" />
+    </mxCell>
+    <mxCell id="emp3" edge="1" parent="mp_s2" source="mp_diff" target="mp_mat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="mp_s3" value="STAGE 03 · SECURITY &amp; FINOPS" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#f59e0b;fontColor=#f59e0b;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="520" y="58" width="215" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_sec" value="&lt;b&gt;Gitleaks &amp; TruffleHog&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;Verified Secrets &amp; Entropy&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s3">
+      <mxGeometry x="15" y="46" width="185" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_sast" value="&lt;b&gt;Trivy &amp; TFLint Checks&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;IaC Compliance &amp; Static Analysis&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s3">
+      <mxGeometry x="15" y="136" width="185" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_cost" value="&lt;b&gt;Infracost PR Deltas&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;Monthly Cost Breakdown&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s3">
+      <mxGeometry x="15" y="226" width="185" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="emp4" edge="1" parent="mp_s3" source="mp_sec" target="mp_sast" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="emp5" edge="1" parent="mp_s3" source="mp_sast" target="mp_cost" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="mp_s4" value="STAGE 04 · PR BOT &amp; AZURE" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#10b981;fontColor=#10b981;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="770" y="58" width="180" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_bot" value="&lt;b&gt;github-script@v7 Bot&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Posts Plan + FinOps on PR&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s4">
+      <mxGeometry x="15" y="64" width="150" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="mp_az" value="&lt;b&gt;Azure Cloud Infra&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:9.5px&quot;&gt;RG · VNet · Dynamic Subnets&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="mp_s4">
+      <mxGeometry x="15" y="182" width="150" height="92" as="geometry" />
+    </mxCell>
+    <mxCell id="emp6" edge="1" parent="mp_s4" source="mp_bot" target="mp_az" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="emp_1_2" edge="1" parent="1" source="mp_push" target="mp_diff" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="252" y="317" />
+          <mxPoint x="252" y="140" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="emp_2_3" edge="1" parent="1" source="mp_mat" target="mp_sec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="502" y="259" />
+          <mxPoint x="502" y="135" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="emp_3_4" edge="1" parent="1" source="mp_cost" target="mp_bot" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="752" y="316" />
+          <mxPoint x="752" y="158" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

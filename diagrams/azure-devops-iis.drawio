@@ -1,0 +1,86 @@
+<mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#080d17" math="0" shadow="0" adaptiveColors="none">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="&lt;b&gt;Azure DevOps Self-Hosted IIS Automation&lt;/b&gt; &lt;font color=&quot;#22d3ee&quot;&gt;· .NET Core XPlat Coverage · Cobertura XML · appcmd.exe IIS Deploy&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#f1f5f9;fontSize=12.5;fontFamily=Helvetica;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="20" y="14" width="930" height="32" as="geometry" />
+    </mxCell>
+
+    <mxCell id="iis_s1" value="STAGE 01 · SOURCE &amp; AGENT" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#334155;fontColor=#22d3ee;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="58" width="215" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="iis_slnx" value="&lt;b&gt;Practice.slnx Solution&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:10px&quot;&gt;MathApp · MathApp.Tests · SimpleApp&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iis_s1">
+      <mxGeometry x="15" y="56" width="185" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="iis_agent" value="&lt;b&gt;Velociraptor-Agent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Self-Hosted Windows Agent Pool&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iis_s1">
+      <mxGeometry x="15" y="182" width="185" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="ei1" edge="1" parent="iis_s1" source="iis_slnx" target="iis_agent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="iis_s2" value="STAGE 02 · BUILD &amp; XPLAT TEST" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#6366f1;fontColor=#a5b4fc;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="270" y="58" width="215" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="iis_test" value="&lt;b&gt;DotNetCoreCLI@2 Test&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#a5b4fc&quot; style=&quot;font-size:10px&quot;&gt;xUnit / MSTest · **/*.csproj&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e1b4b;strokeColor=#6366f1;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iis_s2">
+      <mxGeometry x="15" y="56" width="185" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="iis_cov" value="&lt;b&gt;XPlat Code Coverage&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:10px&quot;&gt;PublishTestResults &amp; Gate Check&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iis_s2">
+      <mxGeometry x="15" y="182" width="185" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="ei2" edge="1" parent="iis_s2" source="iis_test" target="iis_cov" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="iis_s3" value="STAGE 03 · COBERTURA REPORT" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#f59e0b;fontColor=#f59e0b;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="520" y="58" width="205" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="iis_xml" value="&lt;b&gt;coverage.cobertura.xml&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#f59e0b&quot; style=&quot;font-size:10px&quot;&gt;$(Agent.TempDirectory) Artifact&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#291f0c;strokeColor=#f59e0b;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iis_s3">
+      <mxGeometry x="18" y="54" width="168" height="78" as="geometry" />
+    </mxCell>
+    <mxCell id="iis_dash" value="&lt;b&gt;CodeCoverage@2 Dash&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#38bdf8&quot; style=&quot;font-size:10px&quot;&gt;Azure DevOps Summary Tab&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c233a;strokeColor=#22d3ee;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iis_s3">
+      <mxGeometry x="15" y="182" width="175" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="ei3" edge="1" parent="iis_s3" source="iis_xml" target="iis_dash" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="iis_s4" value="STAGE 04 · IIS DEPLOYMENT" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#0f172a;swimlaneFillColor=#0b1322;strokeColor=#10b981;fontColor=#10b981;fontStyle=1;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="760" y="58" width="190" height="320" as="geometry" />
+    </mxCell>
+    <mxCell id="iis_ps" value="&lt;b&gt;PowerShell File Copy&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#94a3b8&quot; style=&quot;font-size:9.5px&quot;&gt;C:\inetpub\wwwroot\SimpleApp&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#475569;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iis_s4">
+      <mxGeometry x="12" y="56" width="166" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="iis_appcmd" value="&lt;b&gt;appcmd.exe Idempotent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#10b981&quot; style=&quot;font-size:9.5px&quot;&gt;Default Web Site/SimpleApp&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0d2824;strokeColor=#10b981;fontColor=#f1f5f9;fontSize=11;" vertex="1" parent="iis_s4">
+      <mxGeometry x="12" y="182" width="166" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="ei4" edge="1" parent="iis_s4" source="iis_ps" target="iis_appcmd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ei_1_2" edge="1" parent="1" source="iis_agent" target="iis_test" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22d3ee;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="252" y="278" />
+          <mxPoint x="252" y="150" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ei_2_3" edge="1" parent="1" source="iis_cov" target="iis_xml" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f59e0b;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="502" y="278" />
+          <mxPoint x="502" y="151" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ei_3_4" edge="1" parent="1" source="iis_dash" target="iis_ps" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="742" y="278" />
+          <mxPoint x="742" y="150" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

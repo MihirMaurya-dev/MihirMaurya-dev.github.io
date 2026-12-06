@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systems &amp; Repositories | Mihir Maurya</title>
+  <meta name="description" content="Open-source Terraform IaC modules, DevSecOps CI/CD pipelines, Agentic AI SRE systems, and production cloud workloads by Mihir Maurya.">
+  <meta property="og:title" content="Systems &amp; Repositories | Mihir Maurya">
+  <meta property="og:description" content="master-devsecops-pipeline, azure-hub-spoke-architecture, agentic-ai-devops, azure-caf-modular-iac, FlexZone, and DevOps-Notes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mihirmaurya-dev.github.io/profile.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <script>if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <!-- Floating Pill Header -->
+  <header class="header">
+    <div class="header-brand">
+      <a href="index.html">Mihir Maurya</a>
+      <span class="header-prompt">~/systems</span>
+    </div>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="blueprints.html" class="nav-link">Blueprints</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="projects.html" class="nav-link active" aria-current="page">Systems</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="terminal-trigger" id="open-terminal-btn" title="Open Interactive Terminal (Ctrl+K)">
+        <i class="fa-solid fa-terminal"></i>
+        <span>Shell</span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle Sound" title="Toggle Mechanical Click Sound">
+        <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+        <i class="fa-solid fa-sun" id="theme-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <nav class="mobile-nav-strip" aria-label="Mobile page navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="blueprints.html" class="nav-link">Blueprints</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="projects.html" class="nav-link active" aria-current="page">Systems</a>
+    </nav>
+
+    <!-- Page Intro Banner -->
+    <section class="card page-banner" aria-label="Systems and Repositories Overview">
+      <div>
+        <span class="page-banner-eyebrow"><i class="fa-solid fa-cubes"></i> Repositories &amp; Live Workloads</span>
+        <h1 class="page-banner-title">Systems &amp; Open-Source Repositories</h1>
+        <p class="page-banner-sub">Production IaC blueprints, secretless CI/CD pipelines, Agentic AI SRE workflows, 174+ runbooks, and live cloud APIs.</p>
+      </div>
+      <div class="page-banner-actions">
+        <a href="blueprints.html" class="btn btn-secondary">
+          <i class="fa-solid fa-diagram-project"></i>
+          <span>Open Workbench</span>
+        </a>
+        <a href="https://github.com/MihirMaurya-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub Profile</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Skill Filter Marquee -->
+    <section class="marquee-section" aria-label="Filter repositories by skill">
+      <div class="marquee-hint">
+        <span><i class="fa-solid fa-filter"></i> Click any skill tag to highlight matching systems &amp; repositories</span>
+        <div class="filter-status">
+          <span class="filter-match-pill" id="filter-match-pill"></span>
+          <button type="button" class="clear-filter-btn" id="clear-filter">Clear filter ×</button>
+        </div>
+      </div>
+      <div class="marquee-wrapper">
+        <div class="marquee-content">
+          <button type="button" class="marquee-tag" data-skill="azure"><i class="fa-brands fa-microsoft"></i> Microsoft Azure</button>
+          <button type="button" class="marquee-tag" data-skill="terraform"><i class="fa-solid fa-cubes"></i> Terraform (IaC)</button>
+          <button type="button" class="marquee-tag" data-skill="keyvault"><i class="fa-solid fa-key"></i> Azure Key Vault</button>
+          <button type="button" class="marquee-tag" data-skill="ado"><i class="fa-solid fa-gears"></i> Azure DevOps (YAML)</button>
+          <button type="button" class="marquee-tag" data-skill="cicd"><i class="fa-brands fa-github"></i> GitHub Actions (OIDC)</button>
+          <button type="button" class="marquee-tag" data-skill="agents"><i class="fa-solid fa-server"></i> Self-Hosted Agents</button>
+          <button type="button" class="marquee-tag" data-skill="iam"><i class="fa-solid fa-id-badge"></i> Entra ID (RBAC &amp; OIDC)</button>
+          <button type="button" class="marquee-tag" data-skill="security"><i class="fa-solid fa-shield-halved"></i> tfsec &amp; Checkov</button>
+          <button type="button" class="marquee-tag" data-skill="security"><i class="fa-solid fa-user-secret"></i> Gitleaks &amp; TruffleHog</button>
+          <button type="button" class="marquee-tag" data-skill="testing"><i class="fa-solid fa-vial"></i> TFLint &amp; Terratest</button>
+          <button type="button" class="marquee-tag" data-skill="finops"><i class="fa-solid fa-coins"></i> Infracost &amp; FinOps</button>
+          <button type="button" class="marquee-tag" data-skill="ai"><i class="fa-solid fa-robot"></i> MCP &amp; LangGraph</button>
+          <button type="button" class="marquee-tag" data-skill="containers"><i class="fa-brands fa-docker"></i> Docker, K8s &amp; Grafana</button>
+          <button type="button" class="marquee-tag" data-skill="cloudflare"><i class="fa-brands fa-cloudflare"></i> Cloudflare CDN/WAF</button>
+          <button type="button" class="marquee-tag" data-skill="linux"><i class="fa-brands fa-linux"></i> Linux (Ubuntu)</button>
+          <button type="button" class="marquee-tag" data-skill="scripting"><i class="fa-solid fa-terminal"></i> Bash &amp; PowerShell</button>
+          <button type="button" class="marquee-tag" data-skill="scripting"><i class="fa-brands fa-python"></i> Python &amp; C++</button>
+          <button type="button" class="marquee-tag" data-skill="php"><i class="fa-brands fa-php"></i> PHP 8.x &amp; MySQL</button>
+
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="azure"><i class="fa-brands fa-microsoft"></i> Microsoft Azure</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="terraform"><i class="fa-solid fa-cubes"></i> Terraform (IaC)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="keyvault"><i class="fa-solid fa-key"></i> Azure Key Vault</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="ado"><i class="fa-solid fa-gears"></i> Azure DevOps (YAML)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="cicd"><i class="fa-brands fa-github"></i> GitHub Actions (OIDC)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="agents"><i class="fa-solid fa-server"></i> Self-Hosted Agents</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="iam"><i class="fa-solid fa-id-badge"></i> Entra ID (RBAC &amp; OIDC)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="security"><i class="fa-solid fa-shield-halved"></i> tfsec &amp; Checkov</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="security"><i class="fa-solid fa-user-secret"></i> Gitleaks &amp; TruffleHog</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="testing"><i class="fa-solid fa-vial"></i> TFLint &amp; Terratest</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="finops"><i class="fa-solid fa-coins"></i> Infracost &amp; FinOps</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="ai"><i class="fa-solid fa-robot"></i> MCP &amp; LangGraph</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="containers"><i class="fa-brands fa-docker"></i> Docker, K8s &amp; Grafana</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="cloudflare"><i class="fa-brands fa-cloudflare"></i> Cloudflare CDN/WAF</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="linux"><i class="fa-brands fa-linux"></i> Linux (Ubuntu)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="scripting"><i class="fa-solid fa-terminal"></i> Bash &amp; PowerShell</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="scripting"><i class="fa-brands fa-python"></i> Python &amp; C++</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="php"><i class="fa-brands fa-php"></i> PHP 8.x &amp; MySQL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Systems & Repositories Grid -->
+    <section id="projects" class="frame" aria-label="Flagship Systems and Repositories">
+      <header class="frame-header">
+        <div>
+          <h2 class="frame-title">Featured Systems (6)</h2>
+          <p class="frame-desc">Click any repository link to inspect the code, or jump straight to its architecture blueprint</p>
+        </div>
+        <button type="button" class="repo-inline-btn" data-open-resume="brief">
+          <i class="fa-regular fa-file-lines"></i> Open Resume
+        </button>
+      </header>
+
+      <div class="repos-grid">
+        <!-- Repo 1: Master DevSecOps Pipeline -->
+        <article class="repo-card" data-tags="azure,terraform,ado,cicd,agents,iam,security,testing,finops,scripting">
+          <div>
+            <div class="repo-top">
+              <a href="https://github.com/MihirMaurya-dev/master-devsecops-pipeline" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                master-devsecops-pipeline <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge cyan">4-Stage CI/CD</span>
+            </div>
+            <p class="repo-desc" style="margin-top: 6px;">
+              Dual GitHub Actions (OIDC) &amp; Azure DevOps YAML pipeline with monorepo changed-files matrix, self-hosted JIT binary bootstrapping, <code>pool: server</code> gates, SARIF/JUnit reporting, and FinOps cost deltas.
+            </p>
+          </div>
+          <div class="repo-actions">
+            <div class="tech-pill-row">
+              <span class="tech-pill">OIDC</span>
+              <span class="tech-pill">ADO YAML</span>
+              <span class="tech-pill">tfsec/Checkov</span>
+            </div>
+            <a href="blueprints.html?bp=devops" class="repo-inline-btn">
+              <i class="fa-solid fa-diagram-project"></i> Blueprint
+            </a>
+          </div>
+        </article>
+
+        <!-- Repo 2: Azure Hub-Spoke Architecture -->
+        <article class="repo-card" data-tags="azure,terraform,keyvault,iam,security,cloudflare">
+          <div>
+            <div class="repo-top">
+              <a href="https://github.com/MihirMaurya-dev/azure-hub-spoke-architecture" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                azure-hub-spoke-architecture <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge emerald">Zero-Secret</span>
+            </div>
+            <p class="repo-desc" style="margin-top: 6px;">
+              Modular Hub-Spoke VNet topology using <code>for_each</code> dynamic subnetting, bi-directional gateway transit peering, Private Link Key Vault (<code>privatelink.vaultcore.azure.net</code>), and 3x load-balanced VMs.
+            </p>
+          </div>
+          <div class="repo-actions">
+            <div class="tech-pill-row">
+              <span class="tech-pill">Terraform</span>
+              <span class="tech-pill">Key Vault RBAC</span>
+              <span class="tech-pill">App Gateway</span>
+            </div>
+            <a href="blueprints.html?bp=hubspoke" class="repo-inline-btn">
+              <i class="fa-solid fa-network-wired"></i> Topology
+            </a>
+          </div>
+        </article>
+
+        <!-- Repo 3: Agentic AI DevOps -->
+        <article class="repo-card" data-tags="ai,cicd,security,scripting,containers">
+          <div>
+            <div class="repo-top">
+              <a href="https://github.com/MihirMaurya-dev/agentic-ai-devops" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                agentic-ai-devops <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge cyan">Agentic SRE</span>
+            </div>
+            <p class="repo-desc" style="margin-top: 6px;">
+              Autonomous SRE incident triage system ingesting alert webhooks via Model Context Protocol (MCP) servers and LangGraph cyclical agents to draft gated, policy-checked remediation PRs.
+            </p>
+          </div>
+          <div class="repo-actions">
+            <div class="tech-pill-row">
+              <span class="tech-pill">MCP</span>
+              <span class="tech-pill">LangGraph</span>
+              <span class="tech-pill">GitOps PR</span>
+            </div>
+            <a href="blueprints.html?bp=agentic" class="repo-inline-btn">
+              <i class="fa-solid fa-robot"></i> Workflow
+            </a>
+          </div>
+        </article>
+
+        <!-- Repo 4: Azure CAF Modular IaC -->
+        <article class="repo-card" data-tags="azure,terraform,iam,security">
+          <div>
+            <div class="repo-top">
+              <a href="https://github.com/MihirMaurya-dev/azure-caf-modular-iac" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                azure-caf-modular-iac <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge">CAF Landing Zone</span>
+            </div>
+            <p class="repo-desc" style="margin-top: 6px;">
+              Cloud Adoption Framework modular IaC library featuring zero-public-IP Azure Bastion TLS jumpboxes, NAT Gateway static egress, micro-segmented VNets, and decoupled state boundaries.
+            </p>
+          </div>
+          <div class="repo-actions">
+            <div class="tech-pill-row">
+              <span class="tech-pill">Azure CAF</span>
+              <span class="tech-pill">Azure Bastion</span>
+              <span class="tech-pill">NAT Gateway</span>
+            </div>
+            <div class="repo-btn-group">
+              <a href="blueprints.html?bp=caf" class="repo-inline-btn">
+                <i class="fa-solid fa-diagram-project"></i> Blueprint
+              </a>
+              <a href="https://github.com/MihirMaurya-dev/azure-caf-modular-iac/tree/main/modules" target="_blank" rel="noopener noreferrer" class="repo-inline-btn secondary">
+                <i class="fa-solid fa-cubes"></i> Modules
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Repo 5: FlexZone -->
+        <article class="repo-card" data-tags="azure,terraform,php,cloudflare,linux">
+          <div>
+            <div class="repo-top">
+              <a href="https://b18g119.online" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                FlexZone — Fitness Tracking API <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge emerald">Live · b18g119.online</span>
+            </div>
+            <p class="repo-desc" style="margin-top: 6px;">
+              PHP 8.x &amp; MySQL REST API (&lt;200ms response) hosted on a Terraform-provisioned Azure VM with scoped NSGs and hardened behind Cloudflare CDN (~30% faster edge delivery).
+            </p>
+          </div>
+          <div class="repo-actions">
+            <div class="tech-pill-row">
+              <span class="tech-pill">PHP 8.x</span>
+              <span class="tech-pill">MySQL</span>
+              <span class="tech-pill">Cloudflare CDN</span>
+            </div>
+            <div class="repo-btn-group">
+              <a href="blueprints.html?bp=flexzone" class="repo-inline-btn">
+                <i class="fa-solid fa-diagram-project"></i> Blueprint
+              </a>
+              <a href="https://b18g119.online" target="_blank" rel="noopener noreferrer" class="repo-inline-btn secondary">
+                <i class="fa-solid fa-globe"></i> Live Site
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Repo 6: DevOps Notes & MediKiosk -->
+        <article class="repo-card" data-tags="linux,scripting,containers,azure,cicd">
+          <div>
+            <div class="repo-top">
+              <a href="https://github.com/MihirMaurya-dev/DevOps-Notes" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                DevOps-Notes &amp; MediKiosk <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge">174+ Notes · SIH</span>
+            </div>
+            <p class="repo-desc" style="margin-top: 6px;">
+              Open engineering knowledge vault (174+ Azure, Terraform, Docker/K8s &amp; Linux notes) paired with <a href="https://github.com/MihirMaurya-dev/medikiosk-sih26047" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">MediKiosk SIH 2026</a> platform work.
+            </p>
+          </div>
+          <div class="repo-actions">
+            <div class="tech-pill-row">
+              <span class="tech-pill">174+ Runbooks</span>
+              <span class="tech-pill">Docker / K8s</span>
+              <span class="tech-pill">SIH 2026</span>
+            </div>
+            <div class="repo-btn-group">
+              <a href="blueprints.html?bp=medikiosk" class="repo-inline-btn">
+                <i class="fa-solid fa-diagram-project"></i> MediKiosk Diagram
+              </a>
+              <a href="https://github.com/MihirMaurya-dev/DevOps-Notes" target="_blank" rel="noopener noreferrer" class="repo-inline-btn secondary">
+                <i class="fa-solid fa-book-open"></i> Read Vault
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Additional Engineering Repositories & Blueprints -->
+    <section class="frame" aria-label="Additional Cloud, Security and Automation Repositories">
+      <header class="frame-header">
+        <div>
+          <h2 class="frame-title">Additional Repositories &amp; draw.io Blueprints (5)</h2>
+          <p class="frame-desc">Direct repository access and dedicated interactive draw.io architecture diagrams across IaC, DevSecOps &amp; IIS automation</p>
+        </div>
+      </header>
+
+      <div class="frame-content">
+        <div class="list-item" data-tags="azure,terraform,linux,security">
+          <div class="item-info">
+            <div class="item-title">
+              <a href="https://github.com/MihirMaurya-dev/axion-enterprise-infra" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                axion-enterprise-infra <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge">3-Tier IaC</span>
+            </div>
+            <p class="item-subtitle">
+              Parent-child Terraform modules provisioning micro-segmented Ubuntu 24.04 LTS <code>Standard_B1s</code> compute across Frontend (<code>10.0.1.0/24</code>), Backend Query/Ingestion (<code>10.0.2.0/24</code>), and Database (<code>10.0.3.0/24</code>) subnets.
+            </p>
+          </div>
+          <a href="blueprints.html?bp=axion" class="repo-inline-btn" style="flex-shrink: 0;">
+            <i class="fa-solid fa-diagram-project"></i> Blueprint
+          </a>
+        </div>
+
+        <div class="list-item" data-tags="azure,terraform,ado,security,testing">
+          <div class="item-info">
+            <div class="item-title">
+              <a href="https://github.com/MihirMaurya-dev/genesis-iac-security-framework" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                genesis-iac-security-framework <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge emerald">Shift-Left DevSecOps</span>
+            </div>
+            <p class="item-subtitle">
+              Custom <code>.gitleaks.toml</code> cleartext-secret scanner, recursive <code>tflint</code>, <code>trivy config --tf-vars</code> drift validation, and multi-stage <code>azure-pipelines.yml</code> driving modular RG/VNet/Subnet/VM stacks.
+            </p>
+          </div>
+          <a href="blueprints.html?bp=genesis" class="repo-inline-btn" style="flex-shrink: 0;">
+            <i class="fa-solid fa-diagram-project"></i> Blueprint
+          </a>
+        </div>
+
+        <div class="list-item" data-tags="azure,terraform,cicd,security,finops">
+          <div class="item-info">
+            <div class="item-title">
+              <a href="https://github.com/MihirMaurya-dev/Master_PipeLine" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                Master_PipeLine <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge cyan">Matrix CI + FinOps</span>
+            </div>
+            <p class="item-subtitle">
+              Monorepo Terraform CI/CD powered by <code>.pre-commit-config.yaml</code> (v4.4+), Git diff matrix detection, parallel Gitleaks/TruffleHog/Trivy/TFLint checks, Infracost PR deltas, and protected main-branch Azure deploys.
+            </p>
+          </div>
+          <a href="blueprints.html?bp=masterpipeline" class="repo-inline-btn" style="flex-shrink: 0;">
+            <i class="fa-solid fa-diagram-project"></i> Blueprint
+          </a>
+        </div>
+
+        <div class="list-item" data-tags="azure,terraform,ado,cicd,security,testing">
+          <div class="item-info">
+            <div class="item-title">
+              <a href="https://github.com/MihirMaurya-dev/Terraform" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                Terraform &amp; CI-CD <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge">Standard LB + PR Gates</span>
+            </div>
+            <p class="item-subtitle">
+              Reproducible Azure Load Balancer lab (Standard LB, Frontend Public IP, TCP Health Probes, Backend Pools) paired with <a href="https://github.com/MihirMaurya-dev/CI-CD" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">CI-CD</a> PR automation, Checkov/TFLint validation, and Blob lease locking.
+            </p>
+          </div>
+          <a href="blueprints.html?bp=tflib" class="repo-inline-btn" style="flex-shrink: 0;">
+            <i class="fa-solid fa-diagram-project"></i> Blueprint
+          </a>
+        </div>
+
+        <div class="list-item" data-tags="ado,cicd,agents,testing,scripting">
+          <div class="item-info">
+            <div class="item-title">
+              <a href="https://github.com/MihirMaurya-dev/azure-devops-iis-automation" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+                azure-devops-iis-automation <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+              </a>
+              <span class="repo-badge">Windows · IIS · Cobertura</span>
+            </div>
+            <p class="item-subtitle">
+              Self-hosted Windows CI/CD targeting <code>Velociraptor-Agent</code> for <code>Practice.slnx</code> (.NET Core tests + XPlat Cobertura coverage reports) and idempotent PowerShell <code>appcmd.exe</code> IIS deployment to <code>C:\inetpub\wwwroot\SimpleApp</code>.
+            </p>
+          </div>
+          <a href="blueprints.html?bp=iis" class="repo-inline-btn" style="flex-shrink: 0;">
+            <i class="fa-solid fa-diagram-project"></i> Blueprint
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Telemetry Footer -->
+    <footer class="telemetry-footer">
+      <div class="telemetry-left">
+        <span class="status-indicator">
+          <span class="pulse-dot"></span>
+          All Systems Operational
+        </span>
+        <span>·</span>
+        <span>Region: centralindia</span>
+        <span>·</span>
+        <span>Press <code>Ctrl+K</code> for Shell</span>
+      </div>
+      <div class="telemetry-right">
+        <span id="live-clock">IST --:--:--</span>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>

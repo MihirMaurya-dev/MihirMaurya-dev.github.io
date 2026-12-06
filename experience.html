@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experience &amp; Governance | Mihir Maurya</title>
+  <meta name="description" content="Cloud &amp; DevOps experience at DevOps Insiders, Azure Key Vault Secret Zero security controls, DevSecOps gates, and academic background of Mihir Maurya.">
+  <meta property="og:title" content="Experience &amp; Governance | Mihir Maurya">
+  <meta property="og:description" content="Cloud &amp; DevOps Engineer Intern @ DevOps Insiders, Azure Hub-Spoke IaC, OIDC CI/CD, and security governance.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mihirmaurya-dev.github.io/profile.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <script>if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');</script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <!-- Floating Pill Header -->
+  <header class="header">
+    <div class="header-brand">
+      <a href="index.html">Mihir Maurya</a>
+      <span class="header-prompt">~/experience</span>
+    </div>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="blueprints.html" class="nav-link">Blueprints</a>
+      <a href="experience.html" class="nav-link active" aria-current="page">Experience</a>
+      <a href="projects.html" class="nav-link">Systems</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="terminal-trigger" id="open-terminal-btn" title="Open Interactive Terminal (Ctrl+K)">
+        <i class="fa-solid fa-terminal"></i>
+        <span>Shell</span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle Sound" title="Toggle Mechanical Click Sound">
+        <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+        <i class="fa-solid fa-sun" id="theme-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <nav class="mobile-nav-strip" aria-label="Mobile page navigation">
+      <a href="index.html" class="nav-link">Overview</a>
+      <a href="blueprints.html" class="nav-link">Blueprints</a>
+      <a href="experience.html" class="nav-link active" aria-current="page">Experience</a>
+      <a href="projects.html" class="nav-link">Systems</a>
+    </nav>
+
+    <!-- Page Intro Banner -->
+    <section class="card page-banner" aria-label="Experience and Governance Overview">
+      <div>
+        <span class="page-banner-eyebrow"><i class="fa-solid fa-briefcase"></i> Engineering Experience &amp; Education</span>
+        <h1 class="page-banner-title">Experience, Security &amp; Governance</h1>
+        <p class="page-banner-sub">Dedicated timeline of my Cloud &amp; DevOps internship work at DevOps Insiders, Secret Zero Key Vault architecture, and academic foundation.</p>
+      </div>
+      <div class="page-banner-actions">
+        <a href="blueprints.html" class="btn btn-secondary">
+          <i class="fa-solid fa-diagram-project"></i>
+          <span>Blueprints</span>
+        </a>
+        <button type="button" class="btn btn-primary" data-open-resume="ats">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Full Resume</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Skill Filter Marquee -->
+    <section class="marquee-section" aria-label="Filter experience by skill">
+      <div class="marquee-hint">
+        <span><i class="fa-solid fa-filter"></i> Click any skill tag to highlight matching experience &amp; governance items</span>
+        <div class="filter-status">
+          <span class="filter-match-pill" id="filter-match-pill"></span>
+          <button type="button" class="clear-filter-btn" id="clear-filter">Clear filter ×</button>
+        </div>
+      </div>
+      <div class="marquee-wrapper">
+        <div class="marquee-content">
+          <button type="button" class="marquee-tag" data-skill="azure"><i class="fa-brands fa-microsoft"></i> Microsoft Azure</button>
+          <button type="button" class="marquee-tag" data-skill="terraform"><i class="fa-solid fa-cubes"></i> Terraform (IaC)</button>
+          <button type="button" class="marquee-tag" data-skill="keyvault"><i class="fa-solid fa-key"></i> Azure Key Vault</button>
+          <button type="button" class="marquee-tag" data-skill="ado"><i class="fa-solid fa-gears"></i> Azure DevOps (YAML)</button>
+          <button type="button" class="marquee-tag" data-skill="cicd"><i class="fa-brands fa-github"></i> GitHub Actions (OIDC)</button>
+          <button type="button" class="marquee-tag" data-skill="agents"><i class="fa-solid fa-server"></i> Self-Hosted Agents</button>
+          <button type="button" class="marquee-tag" data-skill="iam"><i class="fa-solid fa-id-badge"></i> Entra ID (RBAC &amp; OIDC)</button>
+          <button type="button" class="marquee-tag" data-skill="security"><i class="fa-solid fa-shield-halved"></i> tfsec &amp; Checkov</button>
+          <button type="button" class="marquee-tag" data-skill="security"><i class="fa-solid fa-user-secret"></i> Gitleaks &amp; TruffleHog</button>
+          <button type="button" class="marquee-tag" data-skill="testing"><i class="fa-solid fa-vial"></i> TFLint &amp; Terratest</button>
+          <button type="button" class="marquee-tag" data-skill="finops"><i class="fa-solid fa-coins"></i> Infracost &amp; FinOps</button>
+          <button type="button" class="marquee-tag" data-skill="ai"><i class="fa-solid fa-robot"></i> MCP &amp; LangGraph</button>
+          <button type="button" class="marquee-tag" data-skill="containers"><i class="fa-brands fa-docker"></i> Docker, K8s &amp; Grafana</button>
+          <button type="button" class="marquee-tag" data-skill="cloudflare"><i class="fa-brands fa-cloudflare"></i> Cloudflare CDN/WAF</button>
+          <button type="button" class="marquee-tag" data-skill="linux"><i class="fa-brands fa-linux"></i> Linux (Ubuntu)</button>
+          <button type="button" class="marquee-tag" data-skill="scripting"><i class="fa-solid fa-terminal"></i> Bash &amp; PowerShell</button>
+          <button type="button" class="marquee-tag" data-skill="scripting"><i class="fa-brands fa-python"></i> Python &amp; C++</button>
+          <button type="button" class="marquee-tag" data-skill="php"><i class="fa-brands fa-php"></i> PHP 8.x &amp; MySQL</button>
+
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="azure"><i class="fa-brands fa-microsoft"></i> Microsoft Azure</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="terraform"><i class="fa-solid fa-cubes"></i> Terraform (IaC)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="keyvault"><i class="fa-solid fa-key"></i> Azure Key Vault</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="ado"><i class="fa-solid fa-gears"></i> Azure DevOps (YAML)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="cicd"><i class="fa-brands fa-github"></i> GitHub Actions (OIDC)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="agents"><i class="fa-solid fa-server"></i> Self-Hosted Agents</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="iam"><i class="fa-solid fa-id-badge"></i> Entra ID (RBAC &amp; OIDC)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="security"><i class="fa-solid fa-shield-halved"></i> tfsec &amp; Checkov</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="security"><i class="fa-solid fa-user-secret"></i> Gitleaks &amp; TruffleHog</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="testing"><i class="fa-solid fa-vial"></i> TFLint &amp; Terratest</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="finops"><i class="fa-solid fa-coins"></i> Infracost &amp; FinOps</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="ai"><i class="fa-solid fa-robot"></i> MCP &amp; LangGraph</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="containers"><i class="fa-brands fa-docker"></i> Docker, K8s &amp; Grafana</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="cloudflare"><i class="fa-brands fa-cloudflare"></i> Cloudflare CDN/WAF</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="linux"><i class="fa-brands fa-linux"></i> Linux (Ubuntu)</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="scripting"><i class="fa-solid fa-terminal"></i> Bash &amp; PowerShell</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="scripting"><i class="fa-brands fa-python"></i> Python &amp; C++</button>
+          <button type="button" class="marquee-tag" aria-hidden="true" tabindex="-1" data-skill="php"><i class="fa-brands fa-php"></i> PHP 8.x &amp; MySQL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Experience Section -->
+    <section id="experience" class="frame" aria-label="Experience">
+      <header class="frame-header">
+        <div>
+          <h2 class="frame-title">Cloud &amp; DevOps Engineer Intern — DevOps Insiders</h2>
+          <p class="frame-desc">Production Azure Hub-Spoke IaC, Secret Zero Key Vault, OIDC Dual CI/CD &amp; Self-Hosted Runner Engineering</p>
+        </div>
+        <span class="item-date">Jan 2026 – Present</span>
+      </header>
+      <div class="frame-content">
+        <div class="list-item" data-tags="azure,terraform">
+          <div class="item-info">
+            <span class="item-title">Modular Hub-Spoke Infrastructure as Code (&lt; 15 min Provisioning)</span>
+            <span class="item-subtitle">Deployed modular Terraform IaC with custom, reusable modules (<code>network</code>, <code>vpn</code>, <code>key_vault</code>) across a Hub-Spoke VNet topology, using <code>for_each</code> maps of objects to dynamically provision subnets and bi-directional gateway peerings—reducing manual provisioning time from days to <strong>under 15 minutes</strong>.</span>
+          </div>
+          <span class="item-date">Terraform · VNet</span>
+        </div>
+
+        <div class="list-item" data-tags="keyvault,iam,azure,terraform">
+          <div class="item-info">
+            <span class="item-title">Zero-Secret Key Vault &amp; Private Endpoint Architecture</span>
+            <span class="item-subtitle">Engineered dynamic secret injection via <code>random_password</code>, <code>azurerm_key_vault_secret</code>, and System-Assigned Managed Identities (IMDS) over Private Endpoints (<code>privatelink.vaultcore.azure.net</code>) with Microsoft Entra ID RBAC, Soft Delete (90d), and Purge Protection—eliminating 100% of plaintext credentials from source control.</span>
+          </div>
+          <span class="item-date">Secret Zero</span>
+        </div>
+
+        <div class="list-item" data-tags="ado,cicd,iam,finops">
+          <div class="item-info">
+            <span class="item-title">Secretless OIDC &amp; Multi-Stage Dual CI/CD Pipelines</span>
+            <span class="item-subtitle">Built secretless CI/CD pipelines in GitHub Actions using Workload Identity Federation (<code>ARM_USE_OIDC</code>) and migrated local PowerShell automation into multi-stage Azure DevOps YAML pipelines (<code>Velociraptor-Auth</code>) using locked <code>terraform plan -out</code> binary artifacts and live FinOps cost estimation.</span>
+          </div>
+          <span class="item-date">OIDC · YAML</span>
+        </div>
+
+        <div class="list-item" data-tags="agents,ado,linux,scripting">
+          <div class="item-info">
+            <span class="item-title">Self-Hosted Build Agent Pools &amp; Serverless Approval Gates</span>
+            <span class="item-subtitle">Stood up and maintained private Windows/Linux self-hosted build agent pools (<code>Velociraptor-Agent</code>, <code>T-Rex-Agent</code>); authored JIT PowerShell binary bootstrapping scripts and engineered agentless validation gates (<code>pool: server</code> / <code>ManualValidation@1</code>) to prevent idle runner thread locks.</span>
+          </div>
+          <span class="item-date">JIT Runners</span>
+        </div>
+
+        <div class="list-item" data-tags="security,testing,cicd,ado">
+          <div class="item-info">
+            <span class="item-title">Pre-Merge DevSecOps Policy Gates (SARIF &amp; JUnit)</span>
+            <span class="item-subtitle">Embedded <code>tfsec</code>, <code>Checkov</code>, <code>Gitleaks</code>, and <code>TruffleHog</code> (<code>--only-verified --fail</code>) alongside <code>TFLint</code> into pre-merge gates—catching missing NSGs and disabled Key Vault purge protection to block 100% of misconfigurations before deployment.</span>
+          </div>
+          <span class="item-date">100% Gated</span>
+        </div>
+
+        <div class="list-item" data-tags="azure,cloudflare,terraform,linux">
+          <div class="item-info">
+            <span class="item-title">Application Gateway Load Balancing &amp; Isolated Remote State</span>
+            <span class="item-subtitle">Load-balanced a dynamic web workload across 3 Azure VMs behind Azure Application Gateway and a Cloudflare-managed subdomain with scoped NSGs; restructured Terraform into isolated <code>hub</code>, <code>spoke-dev</code>, and <code>spoke-prod</code> Blob Storage state files for parallel execution without lock conflicts.</span>
+          </div>
+          <span class="item-date">AppGW · State</span>
+        </div>
+
+        <button type="button" id="exp-open-resume" class="view-all">
+          <span>Open Full Interactive Resume &amp; Keyword Search</span>
+          <i class="fa-regular fa-file-lines"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Security & Education Two-Column Bento Grid -->
+    <div class="bento-grid">
+      <section class="frame" aria-label="Security, Key Vault &amp; Governance">
+        <header class="frame-header">
+          <div>
+            <h2 class="frame-title">Security, Key Vault &amp; Governance</h2>
+            <p class="frame-desc">Secret Zero &amp; shift-left engineering controls</p>
+          </div>
+        </header>
+        <div class="frame-content">
+          <div class="list-item" data-tags="keyvault,iam,azure,terraform">
+            <div class="item-info">
+              <span class="item-title">Private Link Key Vault &amp; Entra RBAC</span>
+              <span class="item-subtitle">Strict Key Vault access via <code>Key Vault Secrets Officer/User</code> RBAC roles, disabled public network access, Private DNS zones, and in-memory VM credential retrieval over IMDS.</span>
+            </div>
+          </div>
+          <div class="list-item" data-tags="security,testing,finops,cicd,ado">
+            <div class="item-info">
+              <span class="item-title">Multi-Scanner Compliance &amp; Cost Telemetry</span>
+              <span class="item-subtitle">Unified CI security reporting across <code>Gitleaks</code>, <code>TruffleHog</code>, <code>tfsec</code> (SARIF), <code>Checkov</code> (JUnit XML), <code>TFLint</code>, <code>Terratest</code>, and <code>Infracost</code> + Azure Retail Prices API.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="frame" aria-label="Education">
+        <header class="frame-header">
+          <div>
+            <h2 class="frame-title">Education</h2>
+            <p class="frame-desc">Academic foundation in computer science &amp; mathematics</p>
+          </div>
+        </header>
+        <div class="frame-content">
+          <div class="list-item" data-tags="linux,scripting,containers,ai">
+            <div class="item-info">
+              <span class="item-title">University of Allahabad</span>
+              <span class="item-subtitle">M.Sc, Computer Science · J.K. Institute of Applied Physics &amp; Technology</span>
+            </div>
+            <span class="item-date">2026 – 2028</span>
+          </div>
+
+          <div class="list-item" data-tags="scripting,php">
+            <div class="item-info">
+              <span class="item-title">Ewing Christian College, Allahabad</span>
+              <span class="item-subtitle">B.Sc, Mathematics &amp; Computer Applications</span>
+            </div>
+            <span class="item-date">2023 – 2026</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Live Telemetry Footer -->
+    <footer class="telemetry-footer">
+      <div class="telemetry-left">
+        <span class="status-indicator">
+          <span class="pulse-dot"></span>
+          All Systems Operational
+        </span>
+        <span>·</span>
+        <span>Region: centralindia</span>
+        <span>·</span>
+        <span>Press <code>Ctrl+K</code> for Shell</span>
+      </div>
+      <div class="telemetry-right">
+        <span id="live-clock">IST --:--:--</span>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>
