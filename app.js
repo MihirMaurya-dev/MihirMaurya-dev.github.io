@@ -278,7 +278,7 @@
             </div>
           </div>
           <div class="pdf-frame-wrap">
-            <iframe src="Mihir_Maurya_Resume.pdf" width="100%" height="100%" style="border: none;" title="Mihir Maurya Resume PDF"></iframe>
+            <iframe data-src="Mihir_Maurya_Resume.pdf" width="100%" height="100%" style="border: none;" title="Mihir Maurya Resume PDF"></iframe>
           </div>
         </div>
       </div>
@@ -634,7 +634,15 @@
     });
     if (resumeBriefPanel) resumeBriefPanel.classList.toggle('hidden', tabKey !== 'brief');
     if (resumeAtsContent) resumeAtsContent.classList.toggle('hidden', tabKey !== 'ats');
-    if (resumePdfContainer) resumePdfContainer.classList.toggle('active', tabKey === 'pdf');
+    if (resumePdfContainer) {
+      resumePdfContainer.classList.toggle('active', tabKey === 'pdf');
+      if (tabKey === 'pdf') {
+        const pdfFrame = resumePdfContainer.querySelector('iframe[data-src]');
+        if (pdfFrame && !pdfFrame.getAttribute('src')) {
+          pdfFrame.setAttribute('src', pdfFrame.getAttribute('data-src'));
+        }
+      }
+    }
   }
 
   function openResumeModal(initialTab = 'brief') {
